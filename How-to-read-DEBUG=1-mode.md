@@ -1,5 +1,3 @@
-# How to read DEBUG=1 mode
-
 The binary generated with the build option DEBUG=1 outputs internal operation messages to the VCP on the program port side. The baud rate is 500kbps, and the format is 8N1.
 
 >[!TIP]
