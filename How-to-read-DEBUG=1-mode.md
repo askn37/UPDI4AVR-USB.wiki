@@ -162,3 +162,5 @@ Finally, the device is reset with UPDI_SIGN_OFF, VCP communication is resumed, a
 
 > [!TIP]
 > Because TPI communications use the STK600-XPRG protocol for the payload, everything appears completely different except for the scope number.
+
+More detailed information is available in DEBUG=2 or 3 modes. DEBUG=0 normally doesn't show anything but boot messages.
