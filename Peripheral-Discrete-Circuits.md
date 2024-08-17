@@ -16,7 +16,7 @@ The net number of components planned in this diagram is 8, because a 3-element e
 
 Use a 100nF ceramic capacitor of 16V grade.
 
-The resistors used for the flyback should be 0.1% or 1% grade, otherwise the desired voltage will not be obtained consistently.
+The resistors used for the feedback should be 0.1% or 1% grade, otherwise the desired voltage will not be obtained consistently.
 
 The BSS84 is rated for 20V and cannot be replaced by the IRLML6402 or any other device rated for 12V.
 
