@@ -1,8 +1,8 @@
-## Variable voltage 3-Stage Charge Pump
+## Variable Voltage 3-Stage Charge Pump
 
 An example of a circuit that generates a high voltage for HV control. The generated voltage is output to HVOUT.
 
-<img width="1000" alt="SS 2024-08-17 21 06 23" src="https://github.com/user-attachments/assets/95f4026e-40d0-44b9-811f-0284e022e6b0">
+<img width="900" src="https://github.com/user-attachments/assets/95f4026e-40d0-44b9-811f-0284e022e6b0">
 
 This circuit uses three control pins on the AVR MCU:
 
