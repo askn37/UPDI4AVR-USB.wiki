@@ -42,6 +42,8 @@ Both TDAT and TRST, which connect the MCU to the ICSP connector, are open-drain 
 
 The BAT54TW and very weak pull-up resistor in the middle are to prevent the MOSFET from glitching when the ICSP connector is open. It should be at least 100k ohms to prevent TDAT from becoming uncommunicative. The 330 ohm series resistor mitigates short circuits when the ICSP side is configured as a GPIO output.
 
-If composite elements are used, the part count is 8, but is unlikely to be less if assembled using discrete components. Replacing a high-voltage IC can reduce the part count, but since the TDAT is open-drain bidirectional, an analog switch IC is required.
+If composite elements are used, the part count is 8, but is unlikely to be less if assembled using discrete components. 
+Using a high-voltage IC reduces the number of components, but because TDAT is open-drain bidirectional, an analog switch IC is required.
+However, because the on-resistance is high, it is not as fast as a discrete configuration.
 
 To alleviate this difficulty, the MCU can provide an XDIR signal that works in conjunction with the TDAT to switch a pair of 3-state buffer drivers, similar to RS485. If the XDIR signal is available, the TDAT can be changed to 2-wire push-pull like a normal UART, allowing speeds of 2MHz or higher. dWire and OCD are only practical if such circuitry is actually available.
