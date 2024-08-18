@@ -4,7 +4,8 @@ An example of a circuit that generates a high voltage for HV control. The genera
 
 This example uses the TCA0 PWM output and AC0 analog comparator built into the AVR MCU.
 
-<img width="900" src="https://github.com/user-attachments/assets/95f4026e-40d0-44b9-811f-0284e022e6b0">
+<img width="900" src="https://github.com/user-attachments/assets/5d9b1202-701f-47db-b64c-713a82e3d2b3">
+
 
 This circuit uses three control pins on the AVR MCU:
 
@@ -12,7 +13,7 @@ This circuit uses three control pins on the AVR MCU:
 - HVFB: Positive input of the AC0 peripheral that is compared with the internally generated voltage DACREF.
 - HVSW: Output signal of the AC0 peripheral that turns the HVOUT output on/off.
 
-The net number of components planned in this diagram is 8, because a 3-element encapsulated BAT54TW is used for the Schottky barrier diode, and a 2-element encapsulated BSS84DWQ is used for the Pch-MOSFET.
+The net number of components planned in this diagram is 10, because a 3-element encapsulated BAT54TW is used for the Schottky barrier diode, and a 2-element encapsulated BSS84DWQ is used for the Pch-MOSFET.
 
 Use a 100nF ceramic capacitor of 16V grade.
 
@@ -30,3 +31,17 @@ This circuit can select two states for HVOUT when TCA0_WO and AC0 are stopped.
 
 - When HVSW is kept LOW and HVCP is kept HIGH, HVOUT is discharged.
 - If HVSW is held HIGH, HVOUT goes to Hi-Z after discharging.
+
+## HV Control
+
+In this circuit, only TDAT or TRST can have high voltage applied. When not in use, HVOUT should be Hi-Z.
+
+<img width="700" src="https://github.com/user-attachments/assets/c190016a-aef1-42e4-9bcf-fc02336e456e">
+
+Both TDAT and TRST, which connect the MCU to the ICSP connector, are open-drain circuits, but TDAT must be able to communicate bidirectionally at least at 225kHz. TRST has lower requirements, but the circuit design is the same.
+
+The BAT54TW and very weak pull-up resistor in the middle are to prevent the MOSFET from glitching when the ICSP connector is open. It should be at least 100k ohms to prevent TDAT from becoming uncommunicative. The 330 ohm series resistor mitigates short circuits when the ICSP side is configured as a GPIO output.
+
+If composite elements are used, the part count is 8, but is unlikely to be less if assembled using discrete components. Replacing a high-voltage IC can reduce the part count, but since the TDAT is open-drain bidirectional, an analog switch IC is required.
+
+To alleviate this difficulty, the MCU can provide an XDIR signal that works in conjunction with the TDAT to switch a pair of 3-state buffer drivers, similar to RS485. If the XDIR signal is available, the TDAT can be changed to 2-wire push-pull like a normal UART, allowing speeds of 2MHz or higher. dWire and OCD are only practical if such circuitry is actually available.
