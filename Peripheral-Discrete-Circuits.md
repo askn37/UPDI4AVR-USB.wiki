@@ -57,3 +57,16 @@ A target power switch is useful to ensure reliable Power-On-Reset before and aft
 When this circuit holds the HVPW signal LOW, it stops powering the target device and uses a discharge circuit to quickly bring the voltage down to near GND.
 
 Another role is that when a negative voltage is applied to the VTG, the high-side switch presents a high resistance and reduces the short-circuit current.
+
+## VBUS-Detect
+
+There are a few things to consider when detecting if power is being provided by the USB cable:
+
+- When running under self-power, such as while debugging firmware.
+- To allow enough time for the USB circuitry to reset in the event of a brief brownout, such as a momentary power outage.
+
+<img width="450" src="https://github.com/user-attachments/assets/e4b8f25b-4cb0-4499-980a-2a7bc6da578c">
+
+When operating under self-power, it must be able to block reverse current from VOUT to VBUS. To do this, it is best to use a 1A class ideal diode element. It is better than other circuits because it does not have a body diode like a MOSFET and has a small voltage drop under normal conditions.
+
+A reset IC is used to obtain a sufficient delay time until the VBUS voltage rises. There are countless combinations of preset monitoring voltages and off-delay times, so the part number to be used must be carefully selected. However, since the purpose can be achieved with one chip, it is superior in many ways to the 555 or the combination of a comparator and a capacitor charge/discharge circuit.
