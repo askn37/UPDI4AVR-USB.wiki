@@ -32,6 +32,9 @@ This circuit can select two states for HVOUT when TCA0_WO and AC0 are stopped.
 - When HVSW is kept HIGH and HVCP is kept HIGH, HVOUT is discharged.
 - If HVSW is held LOW, HVOUT goes to Hi-Z after discharging.
 
+> [!NOTE]
+> The one NOT gate used cannot be of Schmitt trigger type, i.e. 74LVC1G04 cannot be replaced by 74LVC1G57.
+
 ## HV-Control
 
 In this circuit, only TDAT or TRST can have high voltage applied. When not in use, HVOUT should be Hi-Z.
@@ -58,6 +61,9 @@ When this circuit holds the HVPW signal LOW, it stops powering the target device
 
 Another role is that when a negative voltage is applied to the VTG, the high-side switch presents a high resistance and reduces the short-circuit current.
 
+> [!NOTE]
+> 74LVC1G04 can be replaced with 74LVC1G57. For low volume production, a smaller variety of parts is cheaper than fewer parts.
+
 ## VBUS-Detect
 
 There are a few things to consider when detecting if power is being provided by the USB cable:
@@ -70,3 +76,6 @@ There are a few things to consider when detecting if power is being provided by 
 When operating under self-power, it must be able to block reverse current from VOUT to VBUS. To do this, it is best to use a 1A class ideal diode element. It is better than other circuits because it does not have a body diode like a MOSFET and has a small voltage drop under normal conditions.
 
 A reset IC is used to obtain a sufficient delay time until the VBUS voltage rises. There are countless combinations of preset monitoring voltages and off-delay times, so the part number to be used must be carefully selected. However, since the purpose can be achieved with one chip, it is superior in many ways to the 555 or the combination of a comparator and a capacitor charge/discharge circuit.
+
+> [!NOTE]
+> Typically, nRESET on AVR MCUs does not require a reset IC, enabling BOD can address this issue, and in the AVR-DU family, nRESET is under HV control, so connecting any external components other than a physical switch should be avoided.
