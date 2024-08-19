@@ -33,7 +33,7 @@ This circuit can select two states for HVOUT when TCA0_WO and AC0 are stopped.
 - If HVSW is held LOW, HVOUT goes to Hi-Z after discharging.
 
 > [!NOTE]
-> The one NOT gate used cannot be of Schmitt trigger type, i.e. 74LVC1G04 cannot be replaced by 74LVC1G57.
+> The one NOT gate used cannot be of Schmitt trigger type, i.e. 74LVC1G04 cannot be replaced by 74LVC1G57. However, if you have extra GPIOs, you can increase the number of HVCPs to two, make one of them an inverted output, and remove the NOT element.
 
 ## HV-Control
 
