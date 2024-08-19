@@ -29,30 +29,30 @@ After setting the DACREF and starting the circuit, you can check if the desired 
 
 This circuit can select two states for HVOUT when TCA0_WO and AC0 are stopped.
 
-- When HVSW is kept LOW and HVCP is kept HIGH, HVOUT is discharged.
-- If HVSW is held HIGH, HVOUT goes to Hi-Z after discharging.
+- When HVSW is kept HIGH and HVCP is kept HIGH, HVOUT is discharged.
+- If HVSW is held LOW, HVOUT goes to Hi-Z after discharging.
 
-## HV Control
+## HV-Control
 
 In this circuit, only TDAT or TRST can have high voltage applied. When not in use, HVOUT should be Hi-Z.
 
-<img width="700" src="https://github.com/user-attachments/assets/c190016a-aef1-42e4-9bcf-fc02336e456e">
+<img width="800" src="https://github.com/user-attachments/assets/44073bf5-a706-419a-906a-b3803c916b98">
 
-Both TDAT and TRST, which connect the MCU to the ICSP connector, are open-drain circuits, but TDAT must be able to communicate bidirectionally at least at 225kHz. TRST has lower requirements, but the circuit design is the same.
+Both TDAT and TRST, which connect the MCU to the ICSP connector, are open-drain circuits, but TDAT must be able to communicate bidirectionally at least at 225kHz. The requirements for TRST are lower, but the circuit design is the same.
 
-The BAT54TW and very weak pull-up resistor in the middle are to prevent the MOSFET from glitching when the ICSP connector is open. It should be at least 100k ohms to prevent TDAT from becoming uncommunicative. The 330 ohm series resistor mitigates short circuits when the ICSP side is configured as a GPIO output.
+If the MCU has enough GPIO to split the HVSL control into two, the logic on the right is not required. It can drive the BSS138 directly separately.
 
-If composite elements are used, the part count is 8, but is unlikely to be less if assembled using discrete components. 
-Using a high-voltage IC reduces the number of components, but because TDAT is open-drain bidirectional, an analog switch IC is required.
-However, because the on-resistance is high, it is not as fast as a discrete configuration.
+Otherwise, control the HV voltage application by logic synthesis with HVSW. The 74LVC1G57 can be replaced with a single AND, and the 74LVC1G58 with NOT+AND.
 
-To alleviate this difficulty, the MCU can provide an XDIR signal that works in conjunction with the TDAT to switch a pair of 3-state buffer drivers, similar to RS485. If the XDIR signal is available, the TDAT can be changed to 2-wire push-pull like a normal UART, allowing speeds of 2MHz or higher. dWire and OCD are only practical if such circuitry is actually available.
+Using a high-voltage IC reduces the number of parts, but since TDAT is open-drain bidirectional, an analog switch IC is required. However, due to its high on-resistance, it is not as fast as a discrete configuration.
+
+To alleviate this difficulty, the MCU can provide an XDIR signal that works in conjunction with TDAT to switch a pair of 3-state buffer drivers similar to RS485. If the XDIR signal is available, the TDAT can be changed to 2-wire push-pull like a normal UART, allowing speeds of 2MHz or higher. dWire and OCD are only practical if such circuitry is actually available.
 
 ## V-Target Switch
 
 A target power switch is useful to ensure reliable Power-On-Reset before and after HV control and when manipulating a locked device.
 
-<img width="450" src="https://github.com/user-attachments/assets/7bf233e1-713f-46f2-bd29-62e8601baa62">
+<img width="400" src="https://github.com/user-attachments/assets/7bf233e1-713f-46f2-bd29-62e8601baa62">
 
 When this circuit holds the HVPW signal LOW, it stops powering the target device and uses a discharge circuit to quickly bring the voltage down to near GND.
 
