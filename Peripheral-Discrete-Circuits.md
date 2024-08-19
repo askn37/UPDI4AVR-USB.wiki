@@ -62,7 +62,7 @@ When this circuit holds the HVPW signal LOW, it stops powering the target device
 Another role is that when a negative voltage is applied to the VTG, the high-side switch presents a high resistance and reduces the short-circuit current.
 
 > [!NOTE]
-> 74LVC1G04 can be replaced with 74LVC1G57. For low volume production, a smaller variety of parts is cheaper than fewer parts.
+> 74LVC1G04 can be replaced with 74LVC1G57. For low volume production, a smaller variety of parts is cheaper than fewer parts. Before that, if you invert the output logic of the HVPW, you can reduce the number of components.
 
 ## VBUS-Detect
 
